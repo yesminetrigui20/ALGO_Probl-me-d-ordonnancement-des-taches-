@@ -3,7 +3,7 @@ from algo_genetique import *
 from selection_roulette import selection_roulette
 from selection_rang import selection_rang
 from recuit_simule import recuit_simule_ordonnancement
-from recherche_tabou_ordonnancement import recherche_tabou_ordonnancement
+from recherche_tabou import recherche_tabou_ordonnancement
 import random
 
 def calculer_sum_completion(ordre, durees):
@@ -68,13 +68,13 @@ def algo_genetique(durees, selection_fct, methode_croisement, methode_mutation, 
 if __name__ == "__main__":
     durees = [12, 7, 4, 10, 8, 5, 9, 6, 11, 3]
 
-    # GA Roulette
+    # AG Roulette
     best1, val1 = algo_genetique(
         durees, selection_roulette, croisement_double, mutation_inversion,
         "AG Roulette", pop_size=80, generations=120, seed=42
     )
 
-    # GA Rang
+    # AG Rang
     best2, val2 = algo_genetique(
         durees, selection_rang, croisement_uniforme, mutation_inversion,
         "AG Rang", pop_size=80, generations=120, seed=42
@@ -87,7 +87,7 @@ if __name__ == "__main__":
     best4, val4 = recherche_tabou_ordonnancement(durees)
 
     print("\n COMPARAISON FINALE ")
-    print(f"GA Roulette   → {val1} | Ordre : {best1}")
-    print(f"GA Rang       → {val2} | Ordre : {best2}")
+    print(f"AG Roulette   → {val1} | Ordre : {best1}")
+    print(f"AG Rang       → {val2} | Ordre : {best2}")
     print(f"Recuit Simulé → {val3} | Ordre : {best3}")
     print(f"Recherche Tabou → {val4} | Ordre : {best4}")

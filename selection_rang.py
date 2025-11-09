@@ -1,18 +1,25 @@
-# selection_rang.py
 import random
 
-def selection_rang(pop, fitnesses):
-    idx_sorted = sorted(range(len(pop)), key=lambda i: fitnesses[i])
-    n = len(pop)
-    rangs = [0] * n
-    for rank, idx in enumerate(idx_sorted, start=1):
-        rangs[idx] = rank
-    total = sum(rangs)
-    probs = [r / total for r in rangs]
-    r = random.random()
-    cumul = 0.0
-    for i, p in enumerate(probs):
-        cumul += p
-        if r <= cumul:
-            return pop[i][:]
-    return pop[-1][:]
+def selection_par_rang(population, durees):
+
+
+    population_triee = sorted(population, key=lambda individu: calculer_makespan(individu, durees))
+    taille = len(population_triee)
+
+
+    scores_rang = [taille - rang for rang in range(taille)]
+
+
+    somme_scores = sum(scores_rang)
+    probabilites = [score / somme_scores for score in scores_rang]
+
+
+    tirage = random.random()
+    cumul = 0
+    for i, proba in enumerate(probabilites):
+        cumul += proba
+        if tirage <= cumul:
+            return population_triee[i][:]
+
+
+    return population_triee[-1][:]
